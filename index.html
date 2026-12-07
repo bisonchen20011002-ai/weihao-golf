@@ -8,6 +8,9 @@
   <meta name="keywords" content="陳湋澔, Chen Wei-Hao, 高爾夫教練, 台中高爾夫教練, 中部高爾夫教學, 新竹高爾夫教練, 桃園高爾夫教練, 台北高爾夫教練, 一對一高爾夫教學, 高爾夫初學, TPI高爾夫教練, TPGA職業選手, 高爾夫揮桿評估, 高爾夫私人教練" />
   <meta name="author" content="陳湋澔 Chen Wei-Hao" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="IMG_1013.JPG" />
   <link rel="canonical" href="https://bisonchen20011002-ai.github.io/weihao-golf/" />
 
   <!-- LINE / Instagram / Google 轉傳預覽卡片設定 (Open Graph) -->
@@ -149,6 +152,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <!-- Google Tag (GTM-PCF6NZ6P) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PCF6NZ6P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <script src="tracking-config.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -214,33 +225,55 @@
 <body class="min-h-screen bg-white font-sans text-apple-black selection:bg-apple-black selection:text-white">
 
   <!-- =================================================================
-       Apple 官網級毛玻璃置頂導覽列 (Frosted Glass Global Nav)
+       Apple 官網級毛玻璃置頂導覽列 (Frosted Glass Global Nav + 手機版選單)
        ================================================================= -->
   <header class="apple-nav sticky top-0 z-50 border-b border-black/[0.06]">
     <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 sm:px-8">
-      <a href="#top" class="text-sm sm:text-base font-bold tracking-tight text-apple-black flex items-center gap-2">
+      <a href="#top" class="text-sm sm:text-base font-bold tracking-tight text-apple-black flex items-center gap-2.5">
+        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-apple-black text-[11px] font-extrabold text-white tracking-tighter">
+          WH
+        </span>
         <span>陳湋澔高爾夫教學</span>
         <span class="hidden sm:inline text-[11px] font-medium tracking-widest text-apple-gray uppercase">
           CHEN WEI-HAO GOLF
         </span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-xs font-medium text-apple-black/80">
+      <nav aria-label="主要導覽" class="hidden md:flex items-center gap-8 text-xs font-medium text-apple-black/80">
         <a href="#why" class="hover:text-apple-black transition-colors">教學理念</a>
         <a href="#coach" class="hover:text-apple-black transition-colors">教練實力</a>
         <a href="#pricing" class="hover:text-apple-black transition-colors">課程方案</a>
         <a href="#faq" class="hover:text-apple-black transition-colors">常見問題</a>
-        <a href="#location" class="hover:text-apple-black transition-colors">上課地點</a>
+        <a href="#booking-form" class="hover:text-apple-black transition-colors">線上預約</a>
       </nav>
 
-      <a
-        href="https://line.me/R/ti/p/@836ztvia"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="rounded-full bg-apple-black px-4 py-1.5 text-xs font-semibold text-white transition-all hover:bg-black/80 hover:scale-[1.02]"
-      >
-        加 LINE 預約
-      </a>
+      <div class="flex items-center gap-2.5">
+        <a
+          href="#booking-form"
+          class="rounded-full bg-apple-black px-4 py-1.5 text-xs font-semibold text-white transition-all hover:bg-black/80 hover:scale-[1.02]"
+        >
+          預約單堂評估
+        </a>
+
+        <!-- 手機版漢堡選單按鈕 -->
+        <button
+          type="button"
+          onclick="toggleMobileNav()"
+          aria-label="開啟導覽選單"
+          class="inline-flex md:hidden h-8 w-8 items-center justify-center rounded-full bg-apple-bg text-apple-black hover:bg-gray-200 transition-colors"
+        >
+          <span id="mobile-nav-icon" class="text-sm font-bold leading-none">☰</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機版下拉導覽列 -->
+    <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-black/[0.06] bg-white/95 backdrop-blur-xl px-6 py-5 space-y-3 text-sm font-semibold text-apple-black">
+      <a onclick="toggleMobileNav()" href="#why" class="block py-1.5 hover:text-apple-gray">教學理念</a>
+      <a onclick="toggleMobileNav()" href="#coach" class="block py-1.5 hover:text-apple-gray">教練實力與認證</a>
+      <a onclick="toggleMobileNav()" href="#pricing" class="block py-1.5 hover:text-apple-gray">課程方案介紹</a>
+      <a onclick="toggleMobileNav()" href="#faq" class="block py-1.5 hover:text-apple-gray">上課前常見問題</a>
+      <a onclick="toggleMobileNav()" href="#booking-form" class="block py-1.5 hover:text-apple-gray">線上預約評估表單</a>
     </div>
   </header>
 
@@ -266,15 +299,17 @@
 
         <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
           <a
-            href="#pricing"
+            href="#booking-form"
+            onclick="if (window.weihaoTrack) window.weihaoTrack('hero_booking_cta_click', { location: 'hero' });"
             class="rounded-full bg-apple-black px-7 py-3.5 text-sm sm:text-base font-semibold text-white transition-all hover:bg-black/85 hover:scale-[1.02]"
           >
-            查看課程方案
+            預約單堂評估
           </a>
           <a
             href="https://line.me/R/ti/p/@836ztvia"
             target="_blank"
             rel="noopener noreferrer"
+            onclick="if (window.weihaoTrack) window.weihaoTrack('line_cta_click', { location: 'hero' });"
             class="rounded-full bg-apple-bg px-7 py-3.5 text-sm sm:text-base font-semibold text-apple-black transition-all hover:bg-gray-200/80"
           >
             直接加 LINE 諮詢 ›
@@ -541,7 +576,7 @@
                 <li class="flex items-start gap-2.5"><span class="font-bold">✓</span><span>現場動作調整體感 ＋ 課後練習方向建議</span></li>
               </ul>
             </div>
-            <a id="plan-btn-0" href="https://line.me/R/ti/p/@836ztvia" target="_blank" rel="noopener noreferrer" class="mt-9 block w-full rounded-full bg-apple-black py-4 text-center text-sm font-semibold text-white transition-all hover:bg-black/80">
+            <a id="plan-btn-0" href="#booking-form" onclick="prefillBookingProgram('單堂個人揮桿與身體評估（60分鐘）')" class="mt-9 block w-full rounded-full bg-apple-black py-4 text-center text-sm font-semibold text-white transition-all hover:bg-black/80">
               預約單堂評估
             </a>
           </div>
@@ -569,7 +604,7 @@
                 <li class="flex items-start gap-2.5"><span class="font-bold">✓</span><span>課後自主練球重點整理與 LINE 問題解答</span></li>
               </ul>
             </div>
-            <a id="plan-btn-1" href="https://line.me/R/ti/p/@836ztvia" target="_blank" rel="noopener noreferrer" class="mt-9 block w-full rounded-full border border-gray-300 bg-white py-4 text-center text-sm font-semibold text-apple-black transition-all hover:bg-gray-50">
+            <a id="plan-btn-1" href="#booking-form" onclick="prefillBookingProgram('一對一私人教練課程')" class="mt-9 block w-full rounded-full border border-gray-300 bg-white py-4 text-center text-sm font-semibold text-apple-black transition-all hover:bg-gray-50">
               詢問一對一課程
             </a>
           </div>
@@ -597,7 +632,7 @@
                 <li class="flex items-start gap-2.5"><span class="font-bold">✓</span><span>企業高爾夫社團與 VIP 客戶體驗活動</span></li>
               </ul>
             </div>
-            <a id="plan-btn-2" href="https://line.me/R/ti/p/@836ztvia" target="_blank" rel="noopener noreferrer" class="mt-9 block w-full rounded-full border border-gray-300 bg-white py-4 text-center text-sm font-semibold text-apple-black transition-all hover:bg-gray-50">
+            <a id="plan-btn-2" href="#booking-form" onclick="prefillBookingProgram('精緻小班課／企業包班（2–4人）')" class="mt-9 block w-full rounded-full border border-gray-300 bg-white py-4 text-center text-sm font-semibold text-apple-black transition-all hover:bg-gray-50">
               詢問小班與包班
             </a>
           </div>
@@ -757,14 +792,183 @@
           </div>
         </div>
 
-        <div class="reveal mt-12 flex flex-col justify-center gap-4 sm:flex-row">
+        <!-- 線上預約評估表單（主要轉換動作：lead_submit -> thank-you.html） -->
+        <div id="booking-form" class="reveal scroll-mt-20 mt-10 rounded-[28px] bg-apple-darkCard border border-white/15 p-7 sm:p-10 text-left shadow-2xl">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 pb-6 border-b border-white/10">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-emerald-400">ONLINE BOOKING INQUIRY</p>
+              <h3 class="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                線上預約單堂評估 ／ 課程詢價
+              </h3>
+              <p class="mt-1.5 text-sm text-apple-gray">
+                填寫以下必要資訊，送出後陳湋澔教練將於 24 小時內與您確認台中可預約的場地與空檔時段。
+              </p>
+            </div>
+            <span class="text-xs text-apple-gray">* 為必填欄位</span>
+          </div>
+
+          <form id="golf-lead-form" novalidate class="mt-6 space-y-5">
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label for="lead-name" class="block text-xs font-semibold text-white/90 mb-2">
+                  稱呼／姓名 <span class="text-rose-400">*</span>
+                </label>
+                <input
+                  id="lead-name"
+                  name="name"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder="例：林先生 / 陳小姐"
+                  class="w-full rounded-2xl bg-black/60 border border-white/15 px-4 py-3 text-sm text-white placeholder-white/35 focus:border-white focus:outline-none"
+                />
+                <p id="err-name" class="hidden mt-1.5 text-xs text-rose-400">請輸入您的稱呼或姓名。</p>
+              </div>
+
+              <div>
+                <label for="lead-contact" class="block text-xs font-semibold text-white/90 mb-2">
+                  聯絡方式（手機號碼 或 LINE ID） <span class="text-rose-400">*</span>
+                </label>
+                <input
+                  id="lead-contact"
+                  name="contact"
+                  type="text"
+                  required
+                  placeholder="例：0912-345-678 或 LINE ID"
+                  class="w-full rounded-2xl bg-black/60 border border-white/15 px-4 py-3 text-sm text-white placeholder-white/35 focus:border-white focus:outline-none"
+                />
+                <p id="err-contact" class="hidden mt-1.5 text-xs text-rose-400">請輸入有效的手機號碼或 LINE ID（至少 4 個字元）。</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label for="lead-program" class="block text-xs font-semibold text-white/90 mb-2">
+                  想預約的課程項目 <span class="text-rose-400">*</span>
+                </label>
+                <select
+                  id="lead-program"
+                  name="program"
+                  required
+                  class="w-full rounded-2xl bg-black/60 border border-white/15 px-4 py-3 text-sm text-white focus:border-white focus:outline-none"
+                >
+                  <option value="單堂個人揮桿與身體評估（60分鐘）">單堂個人揮桿與身體評估（60分鐘 · 初次推薦）</option>
+                  <option value="一對一私人教練課程">一對一私人教練課程</option>
+                  <option value="精緻小班課／企業包班（2–4人）">精緻小班課／企業包班（2–4人）</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="lead-district" class="block text-xs font-semibold text-white/90 mb-2">
+                  方便上課地區（台中市優先） <span class="text-rose-400">*</span>
+                </label>
+                <select
+                  id="lead-district"
+                  name="district"
+                  required
+                  class="w-full rounded-2xl bg-black/60 border border-white/15 px-4 py-3 text-sm text-white focus:border-white focus:outline-none"
+                >
+                  <option value="">請選擇方便前往的地區</option>
+                  <option value="台中市（西屯／南屯／北屯／西區等市區）">台中市（西屯／南屯／北屯／西區等市區）</option>
+                  <option value="台中市（其他行政區）">台中市（其他行政區）</option>
+                  <option value="中部以北其他縣市（新竹／桃園／雙北）">中部以北其他縣市（新竹／桃園／雙北）</option>
+                </select>
+                <p id="err-district" class="hidden mt-1.5 text-xs text-rose-400">請選擇您方便上課的地區。</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label for="lead-level" class="block text-xs font-semibold text-white/90 mb-2">
+                  目前球齡與程度 <span class="text-rose-400">*</span>
+                </label>
+                <select
+                  id="lead-level"
+                  name="level"
+                  required
+                  class="w-full rounded-2xl bg-black/60 border border-white/15 px-4 py-3 text-sm text-white focus:border-white focus:outline-none"
+                >
+                  <option value="零基礎新手（無球具可提供練習桿）">零基礎新手（無球具可提供練習桿）</option>
+                  <option value="已有練球經驗（想改善右曲、失擊或穩定度）">已有練球經驗（想改善右曲、失擊或穩定度）</option>
+                  <option value="有下場經驗（想精進距離、短桿或身體活動度）">有下場經驗（想精進距離、短桿或身體活動度）</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="lead-time" class="block text-xs font-semibold text-white/90 mb-2">
+                  偏好上課時段 <span class="text-rose-400">*</span>
+                </label>
+                <select
+                  id="lead-time"
+                  name="preferredTime"
+                  required
+                  class="w-full rounded-2xl bg-black/60 border border-white/15 px-4 py-3 text-sm text-white focus:border-white focus:outline-none"
+                >
+                  <option value="平日白天">平日白天</option>
+                  <option value="平日晚間">平日晚間</option>
+                  <option value="週末假日">週末假日</option>
+                  <option value="皆可彈性預約">皆可彈性預約</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="lead-note" class="block text-xs font-semibold text-white/90 mb-2">
+                目前最想改善的問題或備註（選填）
+              </label>
+              <textarea
+                id="lead-note"
+                name="note"
+                rows="3"
+                placeholder="例：開球容易大右曲、打完球下背緊繃、想跟朋友兩人一起報新手小班…"
+                class="w-full rounded-2xl bg-black/60 border border-white/15 px-4 py-3 text-sm text-white placeholder-white/35 focus:border-white focus:outline-none"
+              ></textarea>
+            </div>
+
+            <!-- 隱私與資料用途說明（符合簡報 p.122 & p.136） -->
+            <div class="rounded-2xl bg-black/40 border border-white/10 p-4">
+              <label class="flex items-start gap-3 cursor-pointer text-xs text-apple-gray leading-relaxed">
+                <input
+                  id="lead-consent"
+                  type="checkbox"
+                  required
+                  class="mt-0.5 h-4 w-4 rounded border-white/30 bg-black text-white focus:ring-0"
+                />
+                <span>
+                  <strong class="text-white/90">資料用途說明：</strong>我同意上述聯絡資訊僅供「陳湋澔高爾夫教學」聯繫課程預約、場地安排與評估回覆使用，絕不外洩或作為其他商業推銷用途。<span class="text-rose-400">*</span>
+                </span>
+              </label>
+              <p id="err-consent" class="hidden mt-1.5 pl-7 text-xs text-rose-400">請勾選同意資料用途說明後再送出。</p>
+            </div>
+
+            <div id="form-error-banner" class="hidden rounded-2xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs font-medium text-rose-300">
+              請檢查標示紅字的必填欄位，修正後即可送出預約。
+            </div>
+
+            <div class="pt-1 flex flex-col sm:flex-row items-center gap-4">
+              <button
+                type="submit"
+                id="lead-submit-btn"
+                class="w-full sm:w-auto rounded-full bg-white px-9 py-4 text-sm sm:text-base font-bold text-apple-black transition-all hover:bg-gray-200 hover:scale-[1.01] disabled:opacity-50"
+              >
+                送出預約評估需求 →
+              </button>
+              <span class="text-xs text-apple-gray">
+                送出後立即跳轉至預約確認頁 · 無推銷壓力
+              </span>
+            </div>
+          </form>
+        </div>
+
+        <div class="reveal mt-10 flex flex-col justify-center gap-4 sm:flex-row">
           <a
             href="https://line.me/R/ti/p/@836ztvia"
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded-full bg-white px-9 py-4 text-sm sm:text-base font-bold text-apple-black transition-all hover:bg-gray-200 hover:scale-[1.02]"
+            onclick="if (window.weihaoTrack) window.weihaoTrack('line_cta_click', { location: 'location_section' });"
+            class="rounded-full bg-white/10 border border-white/20 px-9 py-4 text-sm sm:text-base font-bold text-white transition-all hover:bg-white/20"
           >
-            ＋ 加入官方 LINE 預約課程（@836ztvia）
+            ＋ 或直接加官方 LINE 諮詢（@836ztvia）
           </a>
           <a
             href="https://www.instagram.com/weihaochen102/"
@@ -779,9 +983,68 @@
     </section>
   </main>
 
-  <footer class="border-t border-white/10 bg-apple-dark py-8 text-center text-xs text-apple-gray">
-    <div class="mx-auto max-w-6xl px-5">
-      © 2026 陳湋澔高爾夫教學 (CHEN WEI-HAO GOLF). All rights reserved.
+  <!-- =================================================================
+       正規商業品牌頁尾 (Official Multi-Column Footer)
+       ================================================================= -->
+  <footer class="border-t border-white/10 bg-apple-dark pt-14 pb-12 text-xs text-apple-gray">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="grid grid-cols-1 gap-10 pb-12 border-b border-white/10 sm:grid-cols-2 lg:grid-cols-12">
+        <!-- 品牌簡介 -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-[11px] font-extrabold text-apple-black">
+              WH
+            </span>
+            <span class="text-sm font-bold text-white tracking-tight">
+              陳湋澔高爾夫教學｜CHEN WEI-HAO GOLF
+            </span>
+          </div>
+          <p class="text-xs text-apple-gray leading-relaxed max-w-sm">
+            由 TPGA 台灣職業高爾夫協會職業選手、112 年全運會高爾夫銀牌、大專錦標賽冠軍陳湋澔教練親自指導。結合 TPI 身體活動度檢測與 3D 揮桿力學，打造簡單好執行的個人化訓練。
+          </p>
+        </div>
+
+        <!-- 網站導覽 -->
+        <div class="lg:col-span-3 space-y-2.5">
+          <div class="font-bold text-white uppercase tracking-wider">網站導覽</div>
+          <ul class="space-y-2">
+            <li><a href="#why" class="hover:text-white transition-colors">教學理念與適合對象</a></li>
+            <li><a href="#coach" class="hover:text-white transition-colors">主教練資歷與專業認證</a></li>
+            <li><a href="#pricing" class="hover:text-white transition-colors">課程方案介紹</a></li>
+            <li><a href="#faq" class="hover:text-white transition-colors">上課前常見問題 Q&A</a></li>
+            <li><a href="#location" class="hover:text-white transition-colors">上課地點與預約流程</a></li>
+          </ul>
+        </div>
+
+        <!-- 官方聯絡與授課資訊 -->
+        <div class="lg:col-span-4 space-y-2.5">
+          <div class="font-bold text-white uppercase tracking-wider">官方預約與聯絡管道</div>
+          <ul class="space-y-2">
+            <li>
+              <a href="https://line.me/R/ti/p/@836ztvia" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+                官方 LINE 預約：@836ztvia（點擊加入）
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/weihaochen102/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+                Instagram：@weihaochen102
+              </a>
+            </li>
+            <li>授課地區：中部以北合作教學據點 ／ 預約制評估空間</li>
+            <li>授課制度：全預約制（一對一私人課程 ／ 2–4 人精緻小班）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          © 2026 陳湋澔高爾夫教學 (CHEN WEI-HAO GOLF). All rights reserved.
+        </div>
+        <div class="flex items-center gap-6">
+          <span>官方認證教學網站</span>
+          <a href="#top" class="text-white hover:underline">回到頂部 ↑</a>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -790,6 +1053,7 @@
     href="https://line.me/R/ti/p/@836ztvia"
     target="_blank"
     rel="noopener noreferrer"
+    onclick="if (window.weihaoTrack) window.weihaoTrack('line_cta_click', { location: 'floating_button' });"
     class="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-apple-black/90 backdrop-blur-md px-5 py-3.5 text-xs sm:text-sm font-bold text-white shadow-2xl border border-white/15 transition-transform hover:scale-105"
   >
     <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
@@ -852,9 +1116,156 @@
       if (isHidden) {
         ans.classList.remove("hidden");
         icon.textContent = "−";
+        if (window.weihaoTrack) {
+          window.weihaoTrack("faq_expand", { faq_index: index });
+        }
       } else {
         ans.classList.add("hidden");
         icon.textContent = "＋";
+      }
+    }
+
+    // 點選課程方案 CTA 時預填表單項目並記錄次要觀察事件
+    function prefillBookingProgram(programName) {
+      var select = document.getElementById("lead-program");
+      if (select && programName) {
+        select.value = programName;
+      }
+      if (window.weihaoTrack) {
+        window.weihaoTrack("select_program", { program: programName || "" });
+      }
+    }
+
+    // 預約評估表單驗證與送出（遵守簡報 p.122, p.128, p.133, p.136：錯誤不觸發、成功才導向 thank-you.html）
+    (function initLeadForm() {
+      var form = document.getElementById("golf-lead-form");
+      if (!form) return;
+
+      function setFieldError(errId, show) {
+        var el = document.getElementById(errId);
+        if (!el) return;
+        if (show) {
+          el.classList.remove("hidden");
+        } else {
+          el.classList.add("hidden");
+        }
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        var nameVal = (document.getElementById("lead-name").value || "").trim();
+        var contactVal = (document.getElementById("lead-contact").value || "").trim();
+        var programVal = (document.getElementById("lead-program").value || "").trim();
+        var districtVal = (document.getElementById("lead-district").value || "").trim();
+        var levelVal = (document.getElementById("lead-level").value || "").trim();
+        var timeVal = (document.getElementById("lead-time").value || "").trim();
+        var noteVal = (document.getElementById("lead-note").value || "").trim();
+        var consentChecked = document.getElementById("lead-consent").checked;
+
+        var hasError = false;
+        setFieldError("err-name", !nameVal);
+        if (!nameVal) hasError = true;
+
+        setFieldError("err-contact", contactVal.length < 4);
+        if (contactVal.length < 4) hasError = true;
+
+        setFieldError("err-district", !districtVal);
+        if (!districtVal) hasError = true;
+
+        setFieldError("err-consent", !consentChecked);
+        if (!consentChecked) hasError = true;
+
+        var banner = document.getElementById("form-error-banner");
+        if (hasError) {
+          banner.classList.remove("hidden");
+          // 記錄驗證阻擋（明確不觸發 lead_submit）
+          if (window.weihaoTrack) {
+            window.weihaoTrack("form_validation_error", { fired_conversion: false });
+          }
+          return;
+        }
+        banner.classList.add("hidden");
+
+        var submitBtn = document.getElementById("lead-submit-btn");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "送出中，請稍候…";
+
+        var now = new Date();
+        var ymd = String(now.getFullYear()) +
+          String(now.getMonth() + 1).padStart(2, "0") +
+          String(now.getDate()).padStart(2, "0");
+        var rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+        var token = "WH-" + ymd + "-" + rand;
+
+        var cfg = window.WEIHAO_TRACKING_CONFIG || {};
+        var endpoint = (cfg.formEndpoint || "").trim();
+
+        function proceedToThankYou(remoteDelivered) {
+          try {
+            // 僅保存非個資摘要與單次去重 token（嚴格不把姓名/聯絡方式放入網址）
+            sessionStorage.setItem("weihao_pending_lead_v1", JSON.stringify({
+              token: token,
+              program: programVal,
+              district: districtVal,
+              level: levelVal,
+              preferredTime: timeVal,
+              remoteDelivered: !!remoteDelivered,
+              submittedAt: now.toISOString()
+            }));
+          } catch (err) {
+            // ignore storage failure
+          }
+          var qs = new URLSearchParams(window.location.search).get("debug_tracking") === "1"
+            ? "?debug_tracking=1"
+            : "";
+          window.location.href = "thank-you.html" + qs;
+        }
+
+        if (endpoint) {
+          fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              token: token,
+              name: nameVal,
+              contact: contactVal,
+              program: programVal,
+              district: districtVal,
+              level: levelVal,
+              preferredTime: timeVal,
+              note: noteVal,
+              sourceUrl: window.location.pathname
+            })
+          })
+            .then(function (res) {
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              proceedToThankYou(true);
+            })
+            .catch(function () {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "送出預約評估需求 →";
+              banner.textContent = "網路或收件服務暫時無法連線，請稍後再試，或直接點擊下方加入官方 LINE（@836ztvia）。";
+              banner.classList.remove("hidden");
+            });
+        } else {
+          proceedToThankYou(false);
+        }
+      });
+    })();
+
+    // 手機版導覽選單展開收合
+    function toggleMobileNav() {
+      var drawer = document.getElementById("mobile-nav-drawer");
+      var icon = document.getElementById("mobile-nav-icon");
+      if (!drawer) return;
+      var isHidden = drawer.classList.contains("hidden");
+      if (isHidden) {
+        drawer.classList.remove("hidden");
+        if (icon) icon.textContent = "✕";
+      } else {
+        drawer.classList.add("hidden");
+        if (icon) icon.textContent = "☰";
       }
     }
   </script>
